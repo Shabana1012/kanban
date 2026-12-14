@@ -1,0 +1,153 @@
+:root {
+    --priority-high: #fee2e2;
+    --priority-medium: yellow;
+    --priority-low: lightgreen;
+}
+.board{
+    background-color: beige;
+    font-family: Arial;
+    margin:none;
+    padding:20px;
+}
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.column{
+    background-color:lightblue;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 300px;
+}
+.task-card{
+    background: white;
+    padding:15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);;
+    line-height: 1.5;
+
+}
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: darkblue;
+    margin-bottom: 25px;
+}
+.badges{
+    display:flex;
+    margin-top:10px;
+    gap:8px;
+}
+.priority,.category{
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+.high{
+    background-color:var(--priority-high);
+    color:darkred ;
+}
+.design{
+    background-color: lightblue;
+    color:darkblue ;
+}
+.medium{
+    background-color: var(--priority-medium);
+    color: brown;
+}
+.low{
+    background-color:var(--priority-low);
+    color:green;
+}
+.development{
+    background-color: plum;
+    color:darkmagenta;
+}
+.marketing{
+    background-color: lightskyblue;
+    color:blueviolet;
+}
+.progress{
+    background-color: lightgray;
+    height:6px;
+    border-radius: 10px;
+    margin-top:10px;
+}
+.progress-fill{
+    background-color: blue;
+    height:100%;
+    border-radius: 10px;
+}
+.column-header{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+.task-count{
+ background-color:  lightgrey;
+ padding: 4px 8px;
+ border-radius: 50%;
+ font-size: 12px;
+}
+.task-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+.task-title{
+    font-size: 20px;
+    font-weight: 700px;
+    color:black;
+    margin-bottom: 2px;
+}
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+.task-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.task-form input,
+.task-form select,
+.task-form button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid lightgray;
+    font-size: 14px;
+}
+.task-form button {
+    background-color: darkblue;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+.progress-10 {
+    width: 10%;
+}
+.progress-20 {
+    width: 20%;
+}
+.progress-35 {
+    width: 35%;
+}
+.progress-50 {
+    width: 50%;
+}
+.progress-70 {
+    width: 70%;
+}
+.progress-100 {
+    width: 100%;
+}
