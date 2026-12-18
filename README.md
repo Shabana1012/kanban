@@ -1,4 +1,4 @@
-*** TaskFlow - Kanban Board***
+*** TaskFlow - Kanban Board ***
     # This is my Week 2 project for the Web Development Internship at SkillMe.
 1. About the Project
 --TaskFlow is a simple Kanban board created using HTML, CSS and JavaScript. It helps to manage tasks by organizing them into three columns: To Do, In Progress and Done.
