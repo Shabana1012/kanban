@@ -8,110 +8,37 @@
          <h1>My Kanban Board</h1>
         </header>
 
-        <div class="task-form">
-         <input type="text" placeholder="Enter task title">
+        <form class="task-form" id="taskForm">
+         <input type="text" id="taskInput" placeholder="Enter task title">
 
-         <select>
+         <select id="priorityInput">
          <option>Low Priority</option>
          <option>Medium Priority</option>
          <option>High Priority</option>
          </select>
-         <button>Add Task</button>
-        </div>
+         <button type="submit">Add Task</button>
+        </form>
 
         <main class="board">
-            <section class="column">
+            <section class="column" id="todo">
                 <div class="column-header">
                  <h2>To Do</h2>
-                 <span class="task-count">3</span>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Design Homepage Layout</h3>
-                  <p>Create wireframes and mockups for the new Homepage.</p>
-                  <p class="due-date">Due: Dec 30, 2026</p>
-                  <div class="badges">
-                   <span class="priority high">High Priority</span>
-                   <span class="category design">Design</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-20"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Setup Database Schema</h3>
-                  <p>Define tables and relationships for user data.</p>
-                  <p class="due-date">Due: Jan 04, 2027</p>
-                  <div class="badges">
-                   <span class="priority medium">Medium Priority</span>
-                   <span class="category development">Development</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-50"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Research Competitor Features </h3>
-                  <p>Analyse contents and features of the top competetitors.</p>
-                  <p class="due-date">Due: Jan 11, 2027</p>
-                  <div class="badges">
-                   <span class="priority low">Low Priority</span>
-                   <span class="category marketing">Marketing</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-10"></div>
-                  </div>
-                </div>
-              </section>
-            <section class="column">
+                 <span class="task-count" id="todoCount">3</span>
+                </div>   
+            </section>
+            <section class="column" id="inprogress">
                 <div class="column-header">
                   <h2>In Progress</h2>
-                  <span class="task-count">2</span>
-                </div>
-
-                <div class="task-card">
-                  <h3 class="task-title">Develop User Authentication</h3>
-                  <p>Implement login ,register,password and reset.</p>
-                  <p class="due-date">Due: Dec 16, 2026</p>
-                  <div class="badges">
-                   <span class="priority high">High Priority</span>
-                   <span class="category development">Development</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-70"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Write API Documentation</h3>
-                  <p>Document all end points and request/responses.</p>
-                  <p class="due-date">Due: Dec 21, 2026</p>
-                  <div class="badges">
-                   <span class="priority medium">Medium Priority</span>
-                   <span class="category development">Development</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-35"></div>
-                  </div>
+                  <span class="task-count" id="progressCount">2</span>
                 </div>
             </section>
-            <section class="column">
+            <section class="column" id="done">
                 <div class="column-header">
                   <h2>Done</h2>
-                  <span class="task-count">1</span>
-                </div>
-
-                <div class="task-card">
-                 <h3 class="task-title">Initial Project Setup</h3>
-                 <p>Configured git repository and project structure.</p>
-                 <p class="due-date">Due: Dec 12, 2026</p>
-                 <div class="badges">
-                   <span class="priority low">Low Priority</span>
-                   <span class="category development">Development</span>
-                 </div>
-                 <div class="progress">
-                    <div class="progress-fill progress-100"></div>
-                 </div>
+                  <span class="task-count" id="doneCount">1</span>
                 </div>
             </section>
-      </main>  
+        </main> 
+        <script src="script.js"></script> 
     </body>
 </html>
