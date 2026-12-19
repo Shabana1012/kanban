@@ -3,16 +3,13 @@
     --priority-medium: yellow;
     --priority-low: lightgreen;
 }
-.board{
+.board {
     background-color: beige;
     font-family: Arial;
-    margin:none;
-    padding:20px;
-}
-.board{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 .column{
     background-color:lightblue;
@@ -25,7 +22,7 @@
     padding:15px;
     border-radius: 10px;
     margin-bottom: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     line-height: 1.5;
 
 }
@@ -66,18 +63,7 @@ h1 {
 }
 .marketing{
     background-color: lightskyblue;
-    color:blueviolet;
-}
-.progress{
-    background-color: lightgray;
-    height:6px;
-    border-radius: 10px;
-    margin-top:10px;
-}
-.progress-fill{
-    background-color: blue;
-    height:100%;
-    border-radius: 10px;
+    color:palevioletred;
 }
 .column-header{
    display: flex;
@@ -99,7 +85,7 @@ h1 {
 }
 .task-title{
     font-size: 20px;
-    font-weight: 700px;
+    font-weight: 700;
     color:black;
     margin-bottom: 2px;
 }
@@ -132,22 +118,4 @@ h1 {
     color: white;
     cursor: pointer;
     border: none;
-}
-.progress-10 {
-    width: 10%;
-}
-.progress-20 {
-    width: 20%;
-}
-.progress-35 {
-    width: 35%;
-}
-.progress-50 {
-    width: 50%;
-}
-.progress-70 {
-    width: 70%;
-}
-.progress-100 {
-    width: 100%;
 }

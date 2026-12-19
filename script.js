@@ -2,38 +2,56 @@ var tasks = [
     {
         id: 1,
         title: "Design Homepage Layout",
+        description: "Create wireframes and mockups for the new Homepage.",
         priority: "High Priority",
-        status: "todo"
+        category: "Design",
+        status: "todo",
+        due: "Dec 30, 2026"
     },
     {
         id: 2,
         title: "Setup Database Schema",
+        description: "Define tables and relationships for user data.",
         priority: "Medium Priority",
-        status: "todo"
+        category: "Development",
+        status: "todo",
+        due: "Jan 04, 2027"
     },
     {
         id: 3,
         title: "Research Competitor Features",
+        description: "Analyse contents and features of the top competitors.",
         priority: "Low Priority",
-        status: "todo"
+        category: "Marketing",
+        status: "todo",
+        due: "Jan 11, 2027"
     },
     {
         id: 4,
         title: "Develop User Authentication",
+        description: "Implement login, register, password and reset.",
         priority: "High Priority",
-        status: "inprogress"
+        category: "Development",
+        status: "inprogress",
+        due: "Dec 16, 2026"
     },
     {
         id: 5,
         title: "Write API Documentation",
+        description: "Document all end points and request/responses.",
         priority: "Medium Priority",
-        status: "inprogress"
+        category: "Development",
+        status: "inprogress",
+        due: "Dec 21, 2026"
     },
     {
         id: 6,
         title: "Initial Project Setup",
+        description: "Configured git repository and project structure.",
         priority: "Low Priority",
-        status: "done"
+        category: "Development",
+        status: "done",
+        due: "Dec 12, 2026"
     }
 ];
 var todoColumn = document.getElementById("todo");
@@ -49,7 +67,14 @@ function render()
     var card = `
         <div class="task-card">
             <h3 class="task-title">${task.title}</h3>
-            <p>${task.priority}</p>
+            <p>${task.description || ""}</p>
+            <div class="badges">
+              <span class="priority ${task.priority.split(" ")[0].toLowerCase()}">
+                ${task.priority}
+              </span>
+              <span class="category ${task.category?.toLowerCase()}">${task.category || ""}</span>
+            </div>
+            <p class="due-date">Due Date: ${task.due}</p>
             <button class="move-left" data-id="${task.id}">Move Left</button>
             <button class="move-right" data-id="${task.id}">Move Right</button>
             <button class="delete-task" data-id="${task.id}">Delete</button>
@@ -76,10 +101,14 @@ render();
 var form = document.getElementById("taskForm");
 var taskInput = document.getElementById("taskInput");
 var priorityInput = document.getElementById("priorityInput");
+var descriptionInput = document.getElementById("descriptionInput");
+var categoryInput = document.getElementById("categoryInput");
+var dueDateInput = document.getElementById("dueDateInput");
 form.addEventListener("submit", function(event)
 {
     event.preventDefault();
     var title = taskInput.value.trim();
+    var description = descriptionInput.value.trim();
     var priority = priorityInput.value;
     if(title === "")
     {
@@ -88,12 +117,18 @@ form.addEventListener("submit", function(event)
     tasks.push({
     id: Date.now(),
     title: title,
+    description: description,
     priority: priority,
+    category: categoryInput.value,
+    due: dueDateInput.value,
     status: "todo"
     });
     render();
     taskInput.value = "";
+    descriptionInput.value = "";
     priorityInput.selectedIndex = 0;
+    categoryInput.selectedIndex = 0;
+    dueDateInput.value = "";taskInput.value = "";
 });
 var board = document.querySelector(".board");
 board.addEventListener("click", function(event)

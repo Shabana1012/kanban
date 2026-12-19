@@ -10,12 +10,18 @@
 
         <form class="task-form" id="taskForm">
          <input type="text" id="taskInput" placeholder="Enter task title">
-
          <select id="priorityInput">
          <option>Low Priority</option>
          <option>Medium Priority</option>
          <option>High Priority</option>
          </select>
+         <select id="categoryInput">
+         <option value="Design">Design</option>
+         <option value="Development">Development</option>
+         <option value="Marketing">Marketing</option>
+         </select>
+         <input type="date" id="dueDateInput">
+         <textarea id="descriptionInput" placeholder="Enter task description"></textarea>
          <button type="submit">Add Task</button>
         </form>
 
