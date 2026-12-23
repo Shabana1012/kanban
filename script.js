@@ -243,7 +243,6 @@ board.addEventListener("dragstart", function(event) {
 
     event.dataTransfer.effectAllowed = "move";
 });
-
 board.addEventListener("dragover", function(event) {
 
     var column = event.target.closest(".column");
