@@ -71,10 +71,7 @@ function render()
     filteredTasks.forEach(function(task)
     {
     var card = `
-            <div class="task-card"
-            draggable="true"
-            data-task-id="${task.id}"
-            role="article">
+        <div class="task-card">
             <h3 class="task-title">${task.title}</h3>
             <p>${task.description || ""}</p>
             <div class="badges">
@@ -227,74 +224,4 @@ searchInput.addEventListener("input", function() {
     return task.title.toLowerCase().includes(searchText);
     });
     render();
-});
-// DRAG AND DROP
-
-board.addEventListener("dragstart", function(event) {
-
-    var card = event.target.closest(".task-card");
-
-    if (!card) return;
-
-    event.dataTransfer.setData(
-        "text/plain",
-        card.dataset.taskId
-    );
-
-    event.dataTransfer.effectAllowed = "move";
-});
-board.addEventListener("dragover", function(event) {
-
-    var column = event.target.closest(".column");
-
-    if (!column) return;
-
-    event.preventDefault();
-
-    column.classList.add("drag-over");
-});
-
-board.addEventListener("dragleave", function(event) {
-
-    var column = event.target.closest(".column");
-
-    if (!column) return;
-
-    if (!column.contains(event.relatedTarget)) {
-        column.classList.remove("drag-over");
-    }
-});
-
-board.addEventListener("drop", function(event) {
-
-    var column = event.target.closest(".column");
-
-    if (!column) return;
-
-    event.preventDefault();
-
-    var taskId = Number(
-        event.dataTransfer.getData("text/plain")
-    );
-
-    var task = tasks.find(t => t.id === taskId);
-
-    if (task) {
-
-        task.status = column.id;
-
-        saveTasks();
-
-        render();
-    }
-
-    document.querySelectorAll(".column").forEach(function(col) {
-        col.classList.remove("drag-over");
-    });
-});
-board.addEventListener("dragend", function() {
-    document.querySelectorAll(".column").forEach(function(col) {
-        col.classList.remove("drag-over");
-    });
-
 });
