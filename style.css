@@ -119,3 +119,18 @@ h1 {
     cursor: pointer;
     border: none;
 }
+#searchInput {
+    background-color: #f0f4ff;
+    color: #1e293b;
+    border-color: #6366f1;
+}
+#importBtn {
+    background-color: #2563eb;
+    color: white;
+}
+#importBtn:hover {
+    background-color: #1e40af;
+}
+#importStatus {
+    color: green;
+}

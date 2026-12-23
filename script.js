@@ -1,4 +1,4 @@
-var tasks = [
+var defaultTasks = [
     {
         id: 1,
         title: "Design Homepage Layout",
@@ -54,15 +54,21 @@ var tasks = [
         due: "Dec 12, 2026"
     }
 ];
+var savedTasks=localStorage.getItem('tasks')
+var tasks = savedTasks ? JSON.parse(savedTasks) : defaultTasks;
+if (!Array.isArray(tasks)) {
+    tasks = defaultTasks;
+}
 var todoColumn = document.getElementById("todo");
 var progressColumn = document.getElementById("inprogress");
 var doneColumn = document.getElementById("done");
+var filteredTasks = tasks;
 function render()
 {
     todoColumn.querySelectorAll(".task-card").forEach(card => card.remove());
     progressColumn.querySelectorAll(".task-card").forEach(card => card.remove());
     doneColumn.querySelectorAll(".task-card").forEach(card => card.remove());
-    tasks.forEach(function(task)
+    filteredTasks.forEach(function(task)
     {
     var card = `
         <div class="task-card">
@@ -123,6 +129,7 @@ form.addEventListener("submit", function(event)
     due: dueDateInput.value,
     status: "todo"
     });
+    saveTasks();
     render();
     taskInput.value = "";
     descriptionInput.value = "";
@@ -146,6 +153,7 @@ board.addEventListener("click", function(event)
   {
     task.status = "done";
   }
+  saveTasks();
   render();
  }
  if(button.classList.contains("move-left"))
@@ -160,6 +168,7 @@ board.addEventListener("click", function(event)
     {
         task.status = "todo";
     }
+    saveTasks();
     render();
  }
  if(button.classList.contains("delete-task"))
@@ -169,7 +178,50 @@ board.addEventListener("click", function(event)
     if(confirm("Are you sure you want to delete this task?"))
     {
         tasks = tasks.filter(task => task.id !== taskId);
+        saveTasks();
         render();
     }
  }
+});
+function saveTasks(){
+    localStorage.setItem('tasks',JSON.stringify(tasks))
+}
+var importBtn = document.getElementById("importBtn");
+var importStatus = document.getElementById("importStatus");
+async function importTasks() {
+    try {
+        importStatus.textContent = "Importing...";
+        var response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+        if (!response.ok) {
+             throw new Error("Failed to fetch tasks");
+        }
+        var data = await response.json();
+        importStatus.textContent = "Import successful!";
+        var newTasks = data.map(function(item) {
+         return {
+         id: Date.now() + item.id,
+         title: item.title,
+         description: "",
+         priority: "Low Priority",
+         category: "Development",
+         due: "Dec 31, 2026",
+         status: item.completed ? "done" : "todo"
+         };
+        });
+        tasks.push(...newTasks);
+        saveTasks();
+        render();
+    }
+    catch(error) {
+        importStatus.textContent = "Something went wrong. Please try again!";
+    }
+}
+importBtn.addEventListener("click", importTasks);
+var searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", function() {
+    var searchText = searchInput.value.toLowerCase();
+     filteredTasks = tasks.filter(function(task) {
+    return task.title.toLowerCase().includes(searchText);
+    });
+    render();
 });
